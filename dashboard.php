@@ -57,52 +57,64 @@ $email = $_SESSION['email'];
         .user-info strong {
             color: var(--secondary-color);
         }
+
+        .feature-btn {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+        }
+
+        .feature-btn:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(35, 134, 54, 0.3);
+        }
+
+        .feature-btn h3{
+            color: var(--light-color);
+            margin-bottom: 10px;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-md-10 col-lg-8">
-                <div class="dashboard-header">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h1 class="mb-2">
-                                <i class="bi bi-speedometer2" style="color: var(--primary-color);"></i>
-                                Dashboard
-                            </h1>
-                            <p class="mb-0" style="color: var(--secondary-color);">
-                                Welcome back, <?php echo htmlspecialchars($username); ?>!
-                            </p>
-                        </div>
-                        <div>
-                            <a href="logout.php" class="btn btn-danger">
-                                <i class="bi bi-box-arrow-right"></i> Logout
-                            </a>
-                        </div>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="dashboard-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="mb-2">
+                            Dashboard
+                        </h1>
+                        <p class="mb-0" style="color: var(--secondary-color);">
+                            Welcome back, <?php echo htmlspecialchars($username)?>
+                        </p>
                     </div>
-                </div>
-
-                <div class="dashboard-content">
-                    <h3 class="mb-4" style="color: var(--light-color);">
-                        <i class="bi bi-person-circle"></i>
-                        User Information
-                    </h3>
-
-                    <div class="user-info">
-                        <h5><i class="bi bi-person"></i> Profile Details</h5>
-                        <p><strong>Username:</strong> <?php echo htmlspecialchars($username); ?></p>
-                        <p><strong>Email:</strong> <?php echo htmlspecialchars($email); ?></p>
-                        <p class="mb-0"><strong>User ID:</strong> <?php echo htmlspecialchars($_SESSION['user_id']); ?></p>
-                    </div>
-
-                    <div class="alert alert-success">
-                        <i class="bi bi-check-circle-fill me-2"></i>
-                        You are successfully logged in!
+                    <div>
+                        <a href="logout.php" class="btn btn-danger">
+                            logout
+                        </a>
                     </div>
                 </div>
             </div>
+
+            <div class="dashboard-content">
+                <h3 class="mb-4" style="color: var(--light-color);">
+                    My application
+                </h3>
+
+                <a href="inventory.php" class="feature-btn">
+                    <h3>inventory Management</h3>
+                </a>
+            </div>
         </div>
     </div>
+</div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>
